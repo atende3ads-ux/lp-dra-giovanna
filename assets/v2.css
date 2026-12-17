@@ -291,7 +291,7 @@ h3 { font-weight: 600; }
 .hero-art {
   --portrait-x: calc(50% + min(23vw, 264px));
   position: absolute; inset: 0; overflow: hidden;
-  background: radial-gradient(ellipse 450px 410px at var(--portrait-x) 47%, #89938e, transparent 100%), var(--deep);
+  background: radial-gradient(ellipse 365px 330px at var(--portrait-x) 43%, #74877d, rgba(103, 128, 115, 0.42) 53%, transparent), var(--deep);
 }
 .hero-art::before {
   content: ""; position: absolute; top: 0; left: var(--portrait-x);
@@ -324,7 +324,7 @@ h3 { font-weight: 600; }
   .hero { --art-h: clamp(400px, 124vw, 580px); }
   .hero-art {
     --portrait-x: 50%; inset: 0 0 auto; height: var(--art-h);
-    background: radial-gradient(ellipse 55% 55% at center, #89938e, transparent), var(--deep);
+    background: radial-gradient(ellipse calc(var(--art-h) * 0.46) 43% at center 43%, #74877d, rgba(103, 128, 115, 0.42) 53%, transparent), var(--deep);
   }
   .hero-art::after { background: linear-gradient(transparent 53%, var(--deep) 90%); }
   .hero-grid { min-height: 0; padding-block: calc(var(--art-h) - 48px) 136px; }

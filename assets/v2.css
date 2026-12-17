@@ -269,7 +269,7 @@ h3 { font-weight: 600; }
 .top { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .top-logo img { height: 40px; }
 .foot-brand img { height: 48px; }
-.foot-grid { grid-template-columns: 1.3fr 1fr; }
+@media (min-width: 641px) { .foot-grid { grid-template-columns: 1.3fr 1fr; } }
 .form-title { font-family: var(--font-display); font-weight: 400; font-size: 1.625rem; }
 .formsec-dark .final-card { background: linear-gradient(120deg, var(--tone), var(--white) 62%); }
 
@@ -287,10 +287,22 @@ h3 { font-weight: 600; }
 /* Hero (Figma): fundo com a foto da médica, texto à esquerda, bullets sobre a divisória */
 .hero { background: var(--deep); overflow: visible; }
 .hero::before { display: none; }
-/* A foto fica encostada à direita na altura do hero e se dissolve no verde, em qualquer largura de tela */
-.hero-art { position: absolute; inset: 0; background: var(--deep); }
-.hero-art::before { content: ""; position: absolute; top: 0; bottom: 0; right: max(0px, calc((100vw - 1560px) / 2)); aspect-ratio: 1080 / 1060; background: linear-gradient(90deg, var(--deep) 0%, rgba(27, 51, 42, 0.62) 24%, rgba(27, 51, 42, 0) 46%), url(img/hero-giovanna.webp) center / cover no-repeat; }
-@media (min-width: 1561px) { .hero-art::before { -webkit-mask-image: linear-gradient(270deg, transparent, #000 22%); mask-image: linear-gradient(270deg, transparent, #000 22%); } }
+/* Retrato e faixa diagonal do Figma. A luz acompanha o centro da foto. */
+.hero-art {
+  --portrait-x: calc(50% + min(23vw, 264px));
+  position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(ellipse 450px 410px at var(--portrait-x) 47%, #89938e, transparent 100%), var(--deep);
+}
+.hero-art::before {
+  content: ""; position: absolute; top: 0; left: var(--portrait-x);
+  transform: translateX(-50%); height: 100%; aspect-ratio: 795 / 1238;
+  background: url(img/giovanna-figma.webp) center / cover no-repeat;
+  clip-path: polygon(36% 0, 99% 0, 86% 48%, 90% 49%, 94% 53%, 96% 58%, 98% 81%, 97% 85%, 99% 89%, 96% 96%, 1% 95%, 1% 67%, 3% 61%, 6% 53%, 10% 47%, 14% 44%, 13% 43%, 17% 40%, 23% 39%, 27% 34%);
+}
+.hero-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(transparent 38%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.86) 96%, #040806);
+}
 .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 706px; padding-block: 72px; margin-bottom: var(--wave-h); }
 .hero.has-wave { padding-bottom: 0.02px; }
 .hero-copy { max-width: 560px; }
@@ -309,10 +321,13 @@ h3 { font-weight: 600; }
   .hero-copy { max-width: 440px; }
 }
 @media (max-width: 1020px) {
-  .hero { --art-h: clamp(494px, 62vw, 640px); }
-  .hero-art::before { display: none; }
-  .hero-art { inset: 0 0 auto 0; height: var(--art-h); background-image: url(img/hero-giovanna-mobile.webp); background-size: cover; background-position: center top; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
-  .hero-grid { min-height: 0; padding-block: calc(var(--art-h) - 110px) 136px; }
+  .hero { --art-h: clamp(400px, 124vw, 580px); }
+  .hero-art {
+    --portrait-x: 50%; inset: 0 0 auto; height: var(--art-h);
+    background: radial-gradient(ellipse 55% 55% at center, #89938e, transparent), var(--deep);
+  }
+  .hero-art::after { background: linear-gradient(transparent 53%, var(--deep) 90%); }
+  .hero-grid { min-height: 0; padding-block: calc(var(--art-h) - 48px) 136px; }
   /* Sem espaço para a faixa caber no recorte central da onda: ela fica logo acima da divisória */
   .hero-bullets { bottom: calc(var(--wave-h) + 20px); transform: translateX(-50%); }
   .hero + .sec { padding-top: var(--sec); }
@@ -343,7 +358,7 @@ h3 { font-weight: 600; }
   .hero-grid { padding-top: calc(var(--art-h) - 56px); }
 }
 @media (max-width: 640px) {
-  .hero .pill { font-size: 0.75rem; letter-spacing: 0; padding-inline: 12px; white-space: nowrap; }
+  .hero .pill { font-size: 0.75rem; letter-spacing: 0; padding-inline: 12px; text-wrap: balance; }
   .btn { padding-left: 20px; gap: 12px; font-size: 0.9375rem; }
-  .btn > span { white-space: nowrap; }
+  .btn > span { text-wrap: balance; }
 }

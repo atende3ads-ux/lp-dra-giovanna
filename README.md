@@ -20,6 +20,6 @@ A página tem `noindex, nofollow` e não aparece em buscadores.
 ## Pendências antes de ir ao ar
 
 - Relatos reais autorizados pelas pacientes (marcados em amarelo).
-- Fotos oficiais: as atuais são quadros de um vídeo do Instagram da médica.
+- Confirmar autorização para o retrato do topo fornecido no Figma e o quadro do Instagram usado em “Quem sou eu”.
 - Confirmar o número do WhatsApp (veio do link da bio do Instagram).
 - Ligar o formulário a um destino real; hoje ele só mostra a mensagem de confirmação.

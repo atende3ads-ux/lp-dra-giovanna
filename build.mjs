@@ -25,7 +25,7 @@ const PAGES = [
     desc: "Na consulta, a Dra. Giovanna avalia o que mudou e orienta os próximos passos para o tratamento da obesidade ou dos sintomas da menopausa.",
     favicon: "favicon.png",
     fonts: FONTS,
-    cssVersion: 1,
+    cssVersion: 2,
     waves: true,
     // A copy só prevê formulário no bloco final.
     heroForm: false,
@@ -45,7 +45,7 @@ const PAGES = [
       h1: "Por onde começar quando o peso ou a menopausa preocupam?",
       sub: "Na consulta, a Dra. Giovanna avalia o que mudou e orienta os próximos passos para o tratamento da obesidade ou dos sintomas da menopausa.",
       cta: CTA,
-      bg: { alt: "Dra. Giovanna Passerini sorrindo durante uma conversa no consultório" },
+      bg: { alt: "Dra. Giovanna Passerini de blazer preto no consultório" },
     },
     form: {
       aria: "Solicitar contato",

@@ -139,16 +139,13 @@ export function pageV2(p, { esc }) {
     <div class="wrap results">
       ${head(s).trimStart()}
       <div class="results-gallery" tabindex="0" role="group" aria-label="Comparativos de antes e depois">
+        <div class="results-track">
         ${s.items.map((item, i) => `<figure>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
           <img src="../assets/img/resultados/caso-${i + 1}.jpg" alt="Caso ${i + 1}, comparação de ${esc(item.view)} em dois momentos" width="${item.w}" height="${item.h}" loading="lazy">
         </figure>`).join("")}
-      </div>
-      <div class="results-controls">
-          <button type="button" aria-label="Caso anterior" data-step="-1">${svg("arrow")}</button>
-          <span aria-live="polite" aria-atomic="true"></span>
-          <button type="button" aria-label="Próximo caso" data-step="1">${svg("arrow")}</button>
         </div>
+      </div>
       <p class="results-note">As fotos mostram casos individuais. O resultado pode variar, e as mudanças podem ser menores que o esperado ou não se manter. Converse com a médica sobre os benefícios, os riscos e as alternativas para o seu caso.</p>
     </div>
   </section>`,
@@ -307,7 +304,7 @@ ${sections}
     </div>
   </div>
 </footer>
-<script src="../assets/main.js?v=3" defer></script>
+<script src="../assets/main.js?v=4" defer></script>
 </body>
 </html>
 `;

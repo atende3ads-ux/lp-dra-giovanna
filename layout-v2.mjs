@@ -134,6 +134,26 @@ export function pageV2(p, { esc }) {
     </div>
   </section>`,
 
+    results: (s, cls) => `
+  <section class="${cls}" id="resultados" aria-label="Resultados">
+    <div class="wrap results">
+      <div>${head(s, { center: false })}
+        <p class="results-note">As fotos mostram casos individuais. O resultado pode variar, e as mudanças podem ser menores que o esperado ou não se manter. Converse com a médica sobre os benefícios, os riscos e as alternativas para o seu caso.</p>
+        <div class="results-controls">
+          <button type="button" aria-label="Caso anterior" data-step="-1">${svg("arrow")}</button>
+          <span aria-live="polite" aria-atomic="true">Caso 1 de ${s.items.length}</span>
+          <button type="button" aria-label="Próximo caso" data-step="1">${svg("arrow")}</button>
+        </div>
+      </div>
+      <div class="results-gallery">
+        ${s.items.map((item, i) => `<figure${i ? " hidden" : ""}>
+          <figcaption><span>Antes</span><span>Depois</span></figcaption>
+          <img src="${item.src}" alt="Caso ${i + 1}, comparação de ${esc(item.view)} em dois momentos" width="1200" height="1600" loading="lazy">
+        </figure>`).join("")}
+      </div>
+    </div>
+  </section>`,
+
     // Depoimentos (aguardando os textos autorizados).
     quotes: (s, cls) => `
   <section class="${cls}" id="${s.id}">

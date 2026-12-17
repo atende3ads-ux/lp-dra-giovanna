@@ -72,3 +72,17 @@
     });
   });
 })();
+
+document.querySelectorAll(".results").forEach((gallery) => {
+  const slides = gallery.querySelectorAll("figure");
+  const counter = gallery.querySelector("[aria-live]");
+  let current = 0;
+  gallery.querySelectorAll("[data-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      slides[current].hidden = true;
+      current = (current + Number(button.dataset.step) + slides.length) % slides.length;
+      slides[current].hidden = false;
+      counter.textContent = `Caso ${current + 1} de ${slides.length}`;
+    });
+  });
+});

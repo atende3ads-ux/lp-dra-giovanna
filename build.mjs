@@ -1,7 +1,7 @@
 // Gera a LP da Dra. Giovanna Passerini a partir da copy aprovada (copy/dra-giovanna.txt).
 // Uso: node build.mjs   →   dra-giovanna/index.html e index.html
 // A copy é intocável: os textos abaixo são transcrição literal do documento.
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pageV2 } from "./layout-v2.mjs";
@@ -25,7 +25,7 @@ const PAGES = [
     desc: "Na consulta, a Dra. Giovanna avalia o que mudou e orienta os próximos passos para o tratamento da obesidade ou dos sintomas da menopausa.",
     favicon: "favicon.png",
     fonts: FONTS,
-    cssVersion: 5,
+    cssVersion: 6,
     waves: true,
     // A copy só prevê formulário no bloco final.
     heroForm: false,
@@ -96,6 +96,17 @@ const PAGES = [
         cta: CTA,
       },
       {
+        type: "results", id: "resultados", label: "Resultados",
+        h2: "Como acompanhar a evolução do tratamento?",
+        text: "O peso é apenas uma parte da avaliação. Na consulta, você pode conversar sobre mudanças nas medidas, na disposição e na rotina.",
+        items: [
+          { view: "frente e perfil", w: 1280, h: 1707 },
+          { view: "frente e costas", w: 1200, h: 1600 },
+          { view: "costas e perfil", w: 1280, h: 1707 },
+          { view: "costas e perfil", w: 1280, h: 1707 },
+        ],
+      },
+      {
         type: "quotes",
         id: "depoimentos",
         label: "Depoimentos",
@@ -122,22 +133,6 @@ const PAGES = [
     },
   },
 ];
-
-// Prévia restrita: as fotos ficam na pasta local ignorada pelo Git.
-if (process.argv.includes("--preview-resultados")) {
-  const page = PAGES[0];
-  page.sections.splice(3, 0, {
-    type: "results", id: "resultados", label: "Resultados",
-    h2: "Como acompanhar a evolução do tratamento?",
-    text: "O peso é apenas uma parte da avaliação. Na consulta, você pode conversar sobre mudanças nas medidas, na disposição e na rotina.",
-    items: [[9, "frente e perfil"], [1, "frente e costas"], [13, "costas e perfil"], [10, "costas e perfil"]].map(([id, view]) => ({
-      view, src: "data:image/jpeg;base64," + readFileSync(join(ROOT, "copy/resultados", id + ".jpg")).toString("base64")
-    }))
-  });
-  writeFileSync(join(ROOT, "copy/resultados.html"), pageV2(page, { esc }));
-  console.log("Prévia local em copy/resultados.html");
-  process.exit(0);
-}
 
 for (const p of PAGES) {
   mkdirSync(join(ROOT, p.slug), { recursive: true });

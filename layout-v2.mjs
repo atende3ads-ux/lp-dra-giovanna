@@ -148,7 +148,7 @@ export function pageV2(p, { esc }) {
       <div class="results-gallery">
         ${s.items.map((item, i) => `<figure${i ? " hidden" : ""}>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
-          <img src="${item.src}" alt="Caso ${i + 1}, comparação de ${esc(item.view)} em dois momentos" width="1200" height="1600" loading="lazy">
+          <img src="../assets/img/resultados/caso-${i + 1}.jpg" alt="Caso ${i + 1}, comparação de ${esc(item.view)} em dois momentos" width="${item.w}" height="${item.h}" loading="lazy">
         </figure>`).join("")}
       </div>
     </div>
@@ -308,7 +308,7 @@ ${sections}
     </div>
   </div>
 </footer>
-<script src="../assets/main.js?v=1" defer></script>
+<script src="../assets/main.js?v=2" defer></script>
 </body>
 </html>
 `;

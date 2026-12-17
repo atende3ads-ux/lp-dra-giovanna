@@ -73,16 +73,43 @@
   });
 })();
 
-document.querySelectorAll(".results").forEach((gallery) => {
-  const slides = gallery.querySelectorAll("figure");
-  const counter = gallery.querySelector("[aria-live]");
-  let current = 0;
-  gallery.querySelectorAll("[data-step]").forEach((button) => {
-    button.addEventListener("click", () => {
-      slides[current].hidden = true;
-      current = (current + Number(button.dataset.step) + slides.length) % slides.length;
-      slides[current].hidden = false;
-      counter.textContent = `Caso ${current + 1} de ${slides.length}`;
+document.querySelectorAll(".results").forEach((section) => {
+  const track = section.querySelector(".results-gallery");
+  const slides = [...track.querySelectorAll("figure")];
+  const counter = section.querySelector("[aria-live]");
+  const controls = section.querySelector(".results-controls");
+  const update = () => {
+    const bounds = track.getBoundingClientRect();
+    const visible = slides.filter((slide) => {
+      const rect = slide.getBoundingClientRect();
+      return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
     });
+    controls.hidden = track.scrollWidth <= track.clientWidth;
+    if (!visible.length) return;
+    const first = slides.indexOf(visible[0]) + 1;
+    const last = first + visible.length - 1;
+    const label = (first === last ? "Caso " + first : "Casos " + first + " a " + last) + " de " + slides.length;
+    if (counter.textContent !== label) counter.textContent = label;
+  };
+  const move = (step) => {
+    const max = track.scrollWidth - track.clientWidth;
+    const stride = slides[1].offsetLeft - slides[0].offsetLeft;
+    const stops = slides.map((_, i) => Math.min(i * stride, max));
+    const left = step > 0
+      ? stops.find(x => x > track.scrollLeft + 1) ?? 0
+      : stops.reverse().find(x => x < track.scrollLeft - 1) ?? max;
+    track.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+  if (slides.length < 2) { controls.remove(); return; }
+  controls.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => move(Number(button.dataset.step)));
   });
+  track.addEventListener("keydown", (event) => {
+    if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === "ArrowRight" ? 1 : -1);
+  });
+  track.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(track);
+  update();
 });

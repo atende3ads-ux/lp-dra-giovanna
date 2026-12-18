@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v2.css?v=8">
+<link rel="stylesheet" href="../assets/v2.css?v=9">
 </head>
 <body data-wa-number="5562991327640">
 <header class="top">
@@ -108,23 +108,42 @@
         <span class="rule" aria-hidden="true"></span>
         <p class="lede rv" style="--d:1">O peso é apenas uma parte da avaliação. Na consulta, você pode conversar sobre mudanças nas medidas, na disposição e na rotina.</p>
       </header>
-      <div class="results-gallery" tabindex="0" role="group" aria-label="Comparativos de antes e depois">
+      <div class="results-gallery" role="group" aria-label="Comparativos de antes e depois">
         <div class="results-track">
         <figure>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
           <img src="../assets/img/resultados/caso-1.jpg" alt="Caso 1, comparação de frente e perfil em dois momentos" width="1280" height="1707" loading="lazy">
+          <button type="button" class="results-open" aria-label="Ampliar caso 1" aria-haspopup="dialog"></button>
         </figure><figure>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
           <img src="../assets/img/resultados/caso-2.jpg" alt="Caso 2, comparação de frente e costas em dois momentos" width="1200" height="1600" loading="lazy">
+          <button type="button" class="results-open" aria-label="Ampliar caso 2" aria-haspopup="dialog"></button>
         </figure><figure>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
           <img src="../assets/img/resultados/caso-3.jpg" alt="Caso 3, comparação de costas e perfil em dois momentos" width="1280" height="1707" loading="lazy">
+          <button type="button" class="results-open" aria-label="Ampliar caso 3" aria-haspopup="dialog"></button>
         </figure><figure>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
           <img src="../assets/img/resultados/caso-4.jpg" alt="Caso 4, comparação de costas e perfil em dois momentos" width="1280" height="1707" loading="lazy">
+          <button type="button" class="results-open" aria-label="Ampliar caso 4" aria-haspopup="dialog"></button>
         </figure>
         </div>
       </div>
+      <div class="results-arrows">
+        <button type="button" data-step="-1" aria-label="Caso anterior"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" data-step="1" aria-label="Próximo caso"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <dialog class="results-view" aria-label="Comparativo ampliado">
+        <button type="button" class="results-close" aria-label="Fechar" autofocus>×</button>
+        <figure aria-live="polite">
+          <figcaption><span>Antes</span><span>Depois</span></figcaption>
+          <img alt="">
+        </figure>
+        <div class="results-arrows">
+        <button type="button" data-step="-1" aria-label="Caso anterior"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" data-step="1" aria-label="Próximo caso"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      </dialog>
       <p class="results-note">As fotos mostram casos individuais. O resultado pode variar, e as mudanças podem ser menores que o esperado ou não se manter. Converse com a médica sobre os benefícios, os riscos e as alternativas para o seu caso.</p>
     </div>
     <div class="wave" style="--next:var(--bg)" aria-hidden="true"><svg viewBox="0 0 539 74" preserveAspectRatio="none"><path d="M539 0H260.619C221.871 0 183.694 9.29933 149.312 27.1333L111.308 46.8667C76.9256 64.7007 38.7481 74 0 74H539V0Z"/></svg><svg viewBox="0 0 539 74" preserveAspectRatio="none"><path d="M539 0H260.619C221.871 0 183.694 9.29933 149.312 27.1333L111.308 46.8667C76.9256 64.7007 38.7481 74 0 74H539V0Z"/></svg></div>
@@ -190,6 +209,6 @@
     </div>
   </div>
 </footer>
-<script src="../assets/main.js?v=4" defer></script>
+<script src="../assets/main.js?v=5" defer></script>
 </body>
 </html>

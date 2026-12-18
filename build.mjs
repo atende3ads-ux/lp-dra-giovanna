@@ -25,7 +25,7 @@ const PAGES = [
     desc: "Na consulta, a Dra. Giovanna avalia o que mudou e orienta os próximos passos para o tratamento da obesidade ou dos sintomas da menopausa.",
     favicon: "favicon.png",
     fonts: FONTS,
-    cssVersion: 8,
+    cssVersion: 9,
     waves: true,
     // A copy só prevê formulário no bloco final.
     heroForm: false,

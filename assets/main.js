@@ -73,12 +73,101 @@
   });
 })();
 
-// A segunda sequência ocupa o lugar da primeira no fim de cada volta.
-document.querySelectorAll(".results-track").forEach((track) => {
-  for (const slide of [...track.children]) {
+document.querySelectorAll(".results").forEach((section) => {
+  const gallery = section.querySelector(".results-gallery");
+  const track = gallery.querySelector(".results-track");
+  const slides = [...track.children];
+  const dialog = section.querySelector("dialog");
+  const image = dialog.querySelector("img");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const count = slides.length;
+  let position = 0, current = 0, movement, frame, last, visible = false;
+  const wrap = n => ((n % count) + count) % count;
+  const paint = () => {
+    track.style.transform = 'translateX(' + (-50 * wrap(position) / count) + '%)';
+  };
+  const paused = () => reduced.matches || gallery.matches(":active") ||
+    gallery.querySelector(":focus-visible");
+  function tick(now) {
+    frame = null;
+    if (!visible || dialog.open) return;
+    if (movement) {
+      const t = Math.min(1, (now - movement.start) / 450);
+      position = movement.from + (movement.to - movement.from) * (1 - (1 - t) ** 3);
+      if (t === 1) movement = null;
+    } else if (!paused()) {
+      position = wrap(position + Math.min(now - last, 80) / 16000);
+    }
+    last = now;
+    paint();
+    if (movement || !paused()) frame = requestAnimationFrame(tick);
+  }
+  function resume() {
+    if (frame == null && visible && !dialog.open) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function show(index) {
+    current = wrap(index);
+    const source = slides[current].querySelector("img");
+    image.alt = source.alt;
+    image.src = source.src;
+  }
+  slides.forEach((slide, index) => {
     const copy = slide.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
+    copy.querySelector("button").tabIndex = -1;
     track.append(copy);
+    for (const card of [slide, copy]) {
+      card.querySelector("button").addEventListener("click", () => {
+        movement = null;
+        show(index);
+        dialog.showModal();
+      });
+    }
+    slide.querySelector("button").addEventListener("focus", (event) => {
+      if (event.target.matches(":focus-visible")) {
+        movement = null;
+        position = index;
+        paint();
+      }
+    });
+  });
+  gallery.classList.add("looping");
+  function step(direction) {
+    if (dialog.open) return show(current + direction);
+    const target = Math.round(movement?.to ?? position) + direction;
+    if (reduced.matches) {
+      position = target;
+      paint();
+    } else {
+      movement = { start: performance.now(), from: position, to: target };
+      resume();
+    }
   }
-  track.classList.add("looping");
+  section.querySelectorAll("[data-step]").forEach(button => {
+    button.addEventListener("click", () => step(Number(button.dataset.step)));
+  });
+  section.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const direction = event.key === "ArrowLeft" ? -1 : 1;
+      if (!dialog.open) {
+        section.querySelector('[data-step="' + direction + '"]').focus({ preventScroll: true });
+      }
+      step(direction);
+    }
+  });
+  dialog.querySelector(".results-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", resume);
+  gallery.addEventListener("focusout", resume);
+  window.addEventListener("pointerup", resume);
+  window.addEventListener("pointercancel", resume);
+  reduced.addEventListener("change", resume);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    resume();
+  }).observe(gallery);
 });

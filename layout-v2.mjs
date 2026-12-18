@@ -134,21 +134,37 @@ export function pageV2(p, { esc }) {
     </div>
   </section>`,
 
-    results: (s, cls) => `
+    results: (s, cls) => {
+      const arrows = `<div class="results-arrows">
+        <button type="button" data-step="-1" aria-label="Caso anterior">${svg("arrow")}</button>
+        <button type="button" data-step="1" aria-label="Próximo caso">${svg("arrow")}</button>
+      </div>`;
+      return `
   <section class="${cls}" id="resultados" aria-label="Resultados">
     <div class="wrap results">
       ${head(s).trimStart()}
-      <div class="results-gallery" tabindex="0" role="group" aria-label="Comparativos de antes e depois">
+      <div class="results-gallery" role="group" aria-label="Comparativos de antes e depois">
         <div class="results-track">
         ${s.items.map((item, i) => `<figure>
           <figcaption><span>Antes</span><span>Depois</span></figcaption>
           <img src="../assets/img/resultados/caso-${i + 1}.jpg" alt="Caso ${i + 1}, comparação de ${esc(item.view)} em dois momentos" width="${item.w}" height="${item.h}" loading="lazy">
+          <button type="button" class="results-open" aria-label="Ampliar caso ${i + 1}" aria-haspopup="dialog"></button>
         </figure>`).join("")}
         </div>
       </div>
+      ${arrows}
+      <dialog class="results-view" aria-label="Comparativo ampliado">
+        <button type="button" class="results-close" aria-label="Fechar" autofocus>×</button>
+        <figure aria-live="polite">
+          <figcaption><span>Antes</span><span>Depois</span></figcaption>
+          <img alt="">
+        </figure>
+        ${arrows}
+      </dialog>
       <p class="results-note">As fotos mostram casos individuais. O resultado pode variar, e as mudanças podem ser menores que o esperado ou não se manter. Converse com a médica sobre os benefícios, os riscos e as alternativas para o seu caso.</p>
     </div>
-  </section>`,
+  </section>`;
+    },
 
     // Depoimentos (aguardando os textos autorizados).
     quotes: (s, cls) => `
@@ -304,7 +320,7 @@ ${sections}
     </div>
   </div>
 </footer>
-<script src="../assets/main.js?v=4" defer></script>
+<script src="../assets/main.js?v=5" defer></script>
 </body>
 </html>
 `;
